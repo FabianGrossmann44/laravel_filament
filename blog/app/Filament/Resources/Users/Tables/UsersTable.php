@@ -14,7 +14,8 @@ class UsersTable
     {
         return $table
             ->columns([
-                TextColumn::make('name'),
+                TextColumn::make('name')
+                    ->searchable(),
                 TextColumn::make('email'),
                 TextColumn::make('password')
             ])
