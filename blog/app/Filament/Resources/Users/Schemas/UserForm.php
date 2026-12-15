@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Users\Schemas;
 
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Filament\Support\Enums\Operation;
 
 class UserForm
 {
@@ -16,6 +17,8 @@ class UserForm
                 TextInput::make('password')
                     ->password()
                     ->required()
+                    // hiddenOn(Operation::Edit)-> Versteckt das Anzeigen/Ändern des Passwort bei dem Editieren
+                    ->hiddenOn(Operation::Edit),
                 //
             ]);
     }
