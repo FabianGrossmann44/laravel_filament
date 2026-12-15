@@ -16,9 +16,10 @@ class UsersTable
             ->columns([
                 TextColumn::make('name')
                     ->searchable()
-                    ->sortable(),
-                TextColumn::make('email'),
-                TextColumn::make('password')
+                    ->sortable()
+                    ->toggleable(),
+                TextColumn::make('email')
+                    ->toggleable(),
             ])
             ->filters([
                 //
