@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Pokemons\Schemas;
 
 use Dom\Text;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 use Filament\Tables\Columns\ImageColumn;
@@ -13,11 +14,10 @@ class PokemonsForm
     {
         return $schema
             ->components([
+                FileUpload::make('sprite')->columnSpanFull(),
                 TextInput::make('poke_id')
                     ->required()
                     ->numeric(),
-                TextInput::make('sprite')
-                    ->required(),
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('type_1')
