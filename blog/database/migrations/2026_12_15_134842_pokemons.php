@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('pokemons', function (Blueprint $table) {
+            $table->id();
+            $table->string('sprite');
+            $table->integer('poke_id');
+            $table->string('name', length: 40);
+            $table->string('type_1', length: 40);
+            $table->string('type_2', length: 40);
+            $table->string('evolution', length: 40);
+            $table->string('first_appearance', length: 40);
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('pokemons');
+    }
+};

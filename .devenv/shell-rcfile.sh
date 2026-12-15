@@ -130,7 +130,7 @@ _devenv_before_file=$(mktemp)
 __devenv_capture_env > "$_devenv_before_file"
 
 # Source the devenv environment
-source "/home/fabig/DevOrdner/blog/.devenv/shell-env.sh"
+source "/home/fabig/DevOrdner/Laravel_filament/.devenv/shell-env.sh"
 
 # Compute and store the initial diff in _DEVENV_DIFF env var
 __devenv_compute_diff "$_devenv_before_file"
@@ -146,7 +146,7 @@ if [ -n "$ZDOTDIR" ]; then
 fi
 
 # Point ZDOTDIR to our init directory containing our .zshrc
-export ZDOTDIR="/home/fabig/DevOrdner/blog/.devenv/zsh"
+export ZDOTDIR="/home/fabig/DevOrdner/Laravel_filament/.devenv/zsh"
 
 # Re-enable history before exec
 set -o history
