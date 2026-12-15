@@ -59,7 +59,7 @@
   services.caddy = {
     enable = true;
     config = ''
-      http://localhost:8080 {
+      http://localhost:8000 {
         root * ${config.devenv.root}/blog/public
         encode gzip
         php_fastcgi unix/${config.languages.php.fpm.pools.web.socket}
