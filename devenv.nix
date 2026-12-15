@@ -55,6 +55,7 @@
 
   # Caddy als Webserver, erreichbar über http://localhost:8080
   # https://devenv.sh/services/#caddy
+  #root * ${config.devenv.root}<Datei Pfad angeben für die Index>
   services.caddy = {
     enable = true;
     config = ''
