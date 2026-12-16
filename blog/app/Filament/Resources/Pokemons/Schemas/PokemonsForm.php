@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Pokemons\Schemas;
 
 use Dom\Text;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -20,7 +21,27 @@ class PokemonsForm
                     ->numeric(),
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('type_1')
+                Radio::make('type_1')->columnSpanFull()                               // Erstellt Radio Buttons
+                    ->options([
+                        'Pflanze' => 'Pflanze',
+                        'Wasser' => 'Wasser',
+                        'Feuer' => 'Feuer',
+                        'Elektro' => 'Elektro',
+                        'Normal' => 'Normal',
+                        'Käfer' => 'Käfer',
+                        'Flug' => 'Flug',
+                        'Gestein' => 'Gestein',
+                        'Boden' => 'Boden',
+                        'Stahl' => 'Stahl',
+                        'Gift' => 'Gift',
+                        'Kampf' => 'Kampf',
+                        'Psycho' => 'Psycho',
+                        'Geist' => 'Geist',
+                        'Unlicht' => 'Unlicht',
+                        'Eis' => 'Eis',
+                        'Fee' => 'Fee',
+                        'Drache' => 'Drache'
+                    ])
                     ->required(),
                 TextInput::make('type_2')
                     ->required(),
