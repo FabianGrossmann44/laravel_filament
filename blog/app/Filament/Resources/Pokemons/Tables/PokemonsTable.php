@@ -16,11 +16,11 @@ class PokemonsTable
         return $table
             ->columns([
                 TextColumn::make('poke_id')
-                    ->numeric()
-                    ->sortable(),
+                    ->numeric()                                     // Lässt nur Zahlen zu
+                    ->sortable(),                                   // Lässt diese Daten sortierbar machen
                 ImageColumn::make('sprite'),
                 TextColumn::make('name')
-                    ->searchable(),
+                    ->searchable(),                                 // Macht daten suchbar in einer Navigationsleiste
                 TextColumn::make('type_1')
                     ->searchable(),
                 TextColumn::make('type_2')
@@ -30,9 +30,9 @@ class PokemonsTable
                 TextColumn::make('first_appearance')
                     ->searchable(),
                 TextColumn::make('created_at')
-                    ->dateTime()
+                    ->dateTime()                                    // erstellt das Datum
                     ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(isToggledHiddenByDefault: true),   // Setzt die Sichtbarkeit auf Hidden automatisch
                 TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
