@@ -24,13 +24,13 @@ class PokemonsForm
                     ->required(),
                 Radio::make('type_1')->columnSpanFull()                               // Erstellt Radio Buttons
                     ->columns([
-                        'sm' => 3
+                        'sm' => 10
                     ])
                     ->options(PokemonType::class)
                     ->required(),
                 Radio::make('type_2')->columnSpanFull()                               // Erstellt Radio Buttons
                     ->columns([
-                        'sm' => 3
+                        'sm' => 10
                     ])
                     ->options(PokemonType::class)
                     ->required(),
