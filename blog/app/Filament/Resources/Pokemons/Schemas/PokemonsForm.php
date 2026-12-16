@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Pokemons\Schemas;
 
+use App\Http\Enums\PokemonEvolution;
 use App\Http\Enums\PokemonType;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
@@ -34,11 +35,7 @@ class PokemonsForm
                     ->options(PokemonType::class)
                     ->required(),
                 Select::make('evolution')
-                    ->options([
-                        'Basis' => 'Basis',
-                        'Erste' => 'Erste',
-                        'Zweite' => 'Zweite',
-                    ])
+                    ->options(PokemonEvolution::class)
                     ->required(),
                 TextInput::make('first_appearance')
                     ->required(),

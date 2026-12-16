@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Pokemons\Tables;
 
+use App\Http\Enums\PokemonEvolution;
 use App\Http\Enums\PokemonType;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -44,7 +45,10 @@ class PokemonsTable
                 SelectFilter::make('type_2')
                     ->label('Typ 2')
                     ->options(PokemonType::class),
-                // ...
+                SelectFilter::make('evolution')
+                    ->label('evolution')
+                    ->options(PokemonEvolution::class),
+                //...
             ])
             ->recordActions([
                 EditAction::make(),
