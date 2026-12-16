@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Pokemons\Schemas;
 
+use App\Http\Enums\PokemonType;
 use Dom\Text;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
@@ -25,52 +26,13 @@ class PokemonsForm
                     ->columns([
                         'sm' => 3
                     ])
-                    ->options([
-                        'Pflanze' => 'Pflanze',
-                        'Wasser' => 'Wasser',
-                        'Feuer' => 'Feuer',
-                        'Elektro' => 'Elektro',
-                        'Normal' => 'Normal',
-                        'Käfer' => 'Käfer',
-                        'Flug' => 'Flug',
-                        'Gestein' => 'Gestein',
-                        'Boden' => 'Boden',
-                        'Stahl' => 'Stahl',
-                        'Gift' => 'Gift',
-                        'Kampf' => 'Kampf',
-                        'Psycho' => 'Psycho',
-                        'Geist' => 'Geist',
-                        'Unlicht' => 'Unlicht',
-                        'Eis' => 'Eis',
-                        'Fee' => 'Fee',
-                        'Drache' => 'Drache',
-                        '-' => '-'
-                    ])
+                    ->options(PokemonType::class)
                     ->required(),
                 Radio::make('type_2')->columnSpanFull()                               // Erstellt Radio Buttons
                     ->columns([
                         'sm' => 3
                     ])
-                    ->options([
-                        'Pflanze' => 'Pflanze',
-                        'Wasser' => 'Wasser',
-                        'Feuer' => 'Feuer',
-                        'Elektro' => 'Elektro',
-                        'Normal' => 'Normal',
-                        'Käfer' => 'Käfer',
-                        'Flug' => 'Flug',
-                        'Gestein' => 'Gestein',
-                        'Boden' => 'Boden',
-                        'Stahl' => 'Stahl',
-                        'Gift' => 'Gift',
-                        'Kampf' => 'Kampf',
-                        'Psycho' => 'Psycho',
-                        'Geist' => 'Geist',
-                        'Unlicht' => 'Unlicht',
-                        'Eis' => 'Eis',
-                        'Fee' => 'Fee',
-                        'Drache' => 'Drache'
-                    ])
+                    ->options(PokemonType::class)
                     ->required(),
                 Select::make('evolution')
                     ->options([
