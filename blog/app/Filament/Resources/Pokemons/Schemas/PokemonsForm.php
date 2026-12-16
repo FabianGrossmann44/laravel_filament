@@ -46,7 +46,30 @@ class PokemonsForm
                         'Drache' => 'Drache'
                     ])
                     ->required(),
-                TextInput::make('type_2')
+                Radio::make('type_2')->columnSpanFull()                               // Erstellt Radio Buttons
+                    ->columns([
+                        'sm' => 3
+                    ])
+                    ->options([
+                        'Pflanze' => 'Pflanze',
+                        'Wasser' => 'Wasser',
+                        'Feuer' => 'Feuer',
+                        'Elektro' => 'Elektro',
+                        'Normal' => 'Normal',
+                        'Käfer' => 'Käfer',
+                        'Flug' => 'Flug',
+                        'Gestein' => 'Gestein',
+                        'Boden' => 'Boden',
+                        'Stahl' => 'Stahl',
+                        'Gift' => 'Gift',
+                        'Kampf' => 'Kampf',
+                        'Psycho' => 'Psycho',
+                        'Geist' => 'Geist',
+                        'Unlicht' => 'Unlicht',
+                        'Eis' => 'Eis',
+                        'Fee' => 'Fee',
+                        'Drache' => 'Drache'
+                    ])
                     ->required(),
                 Select::make('evolution')
                     ->options([
