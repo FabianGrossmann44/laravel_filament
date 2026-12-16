@@ -22,6 +22,9 @@ class PokemonsForm
                 TextInput::make('name')
                     ->required(),
                 Radio::make('type_1')->columnSpanFull()                               // Erstellt Radio Buttons
+                    ->columns([
+                        'sm' => 3
+                    ])
                     ->options([
                         'Pflanze' => 'Pflanze',
                         'Wasser' => 'Wasser',
