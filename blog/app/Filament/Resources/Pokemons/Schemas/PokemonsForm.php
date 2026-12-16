@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Pokemons\Schemas;
 
 use App\Http\Enums\PokemonType;
-use Dom\Text;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
