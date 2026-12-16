@@ -4,9 +4,9 @@ namespace App\Filament\Resources\Pokemons\Schemas;
 
 use Dom\Text;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
-use Filament\Tables\Columns\ImageColumn;
 
 class PokemonsForm
 {
@@ -24,7 +24,12 @@ class PokemonsForm
                     ->required(),
                 TextInput::make('type_2')
                     ->required(),
-                TextInput::make('evolution')
+                Select::make('evolution')
+                    ->options([
+                        'Basis' => 'Basis',
+                        'Erste' => 'Erste',
+                        'Zweite' => 'Zweite',
+                    ])
                     ->required(),
                 TextInput::make('first_appearance')
                     ->required(),
