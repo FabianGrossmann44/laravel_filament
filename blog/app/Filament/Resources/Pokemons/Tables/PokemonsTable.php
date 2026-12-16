@@ -2,12 +2,16 @@
 
 namespace App\Filament\Resources\Pokemons\Tables;
 
+use App\Http\Enums\PokemonType;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class PokemonsTable
 {
@@ -39,7 +43,13 @@ class PokemonsTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('type_1')
+                    ->label('Typ 1')
+                    ->options(PokemonType::class),
+                SelectFilter::make('type_2')
+                    ->label('Typ 2')
+                    ->options(PokemonType::class),
+                // ...
             ])
             ->recordActions([
                 EditAction::make(),
