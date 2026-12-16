@@ -8,10 +8,8 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
 
 class PokemonsTable
 {
@@ -25,12 +23,9 @@ class PokemonsTable
                 ImageColumn::make('sprite'),
                 TextColumn::make('name')
                     ->searchable(),                                 // Macht daten suchbar in einer Navigationsleiste
-                TextColumn::make('type_1')
-                    ->searchable(),
-                TextColumn::make('type_2')
-                    ->searchable(),
-                TextColumn::make('evolution')
-                    ->searchable(),
+                TextColumn::make('type_1'),
+                TextColumn::make('type_2'),
+                TextColumn::make('evolution'),
                 TextColumn::make('first_appearance')
                     ->searchable(),
                 TextColumn::make('created_at')
