@@ -43,7 +43,8 @@ class PokemonsForm
                         'Unlicht' => 'Unlicht',
                         'Eis' => 'Eis',
                         'Fee' => 'Fee',
-                        'Drache' => 'Drache'
+                        'Drache' => 'Drache',
+                        '-' => '-'
                     ])
                     ->required(),
                 Radio::make('type_2')->columnSpanFull()                               // Erstellt Radio Buttons
