@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Pokemons\Tables;
 
 use App\Http\Enums\PokemonEvolution;
+use App\Http\Enums\PokemonGenerations;
 use App\Http\Enums\PokemonType;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -27,8 +28,7 @@ class PokemonsTable
                 TextColumn::make('type_1'),
                 TextColumn::make('type_2'),
                 TextColumn::make('evolution'),
-                TextColumn::make('first_appearance')
-                    ->searchable(),
+                TextColumn::make('first_appearance'),
                 TextColumn::make('created_at')
                     ->dateTime()                                    // erstellt das Datum
                     ->sortable()
