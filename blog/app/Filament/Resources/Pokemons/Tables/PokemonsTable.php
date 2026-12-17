@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Pokemons\Tables;
 
 use App\Http\Enums\PokemonEvolution;
+use App\Http\Enums\PokemonGenerations;
 use App\Http\Enums\PokemonType;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -46,6 +47,9 @@ class PokemonsTable
                     ->options(PokemonType::class),
                 SelectFilter::make('evolution')
                     ->options(PokemonEvolution::class),
+                SelectFilter::make('first_appearance')
+                    ->label('Generation')
+                    ->options(PokemonGenerations::class),
                 //...
             ])
             ->recordActions([
