@@ -2,12 +2,14 @@
 
 namespace App\Http\Enums;
 
+use Filament\Support\Colors\Color;
+use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasDescription;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
 use Illuminate\Support\HtmlString;
 
-enum PokemonType: string implements HasLabel, HasDescription
+enum PokemonType: string implements HasLabel, HasDescription, HasColor
 {
     case GRASS = 'pflanze';
     case FIRE = 'feuer';
@@ -50,7 +52,7 @@ enum PokemonType: string implements HasLabel, HasDescription
             self::ICE => 'Eis',
             self::FAIRY => 'Fee',
             self::DRAGON => 'Drache',
-            self::NO => 'Kein',
+            self::NO => '-',
         };
     }
 
@@ -84,6 +86,31 @@ enum PokemonType: string implements HasLabel, HasDescription
             self::FAIRY =>   asset('images/types/fairy_type.png'),
             self::DRAGON =>   asset('images/types/dragon_type.png'),
             self::NO => throw new \LogicException('Der Typ NO hat kein Asset.'),
+        };
+    }
+
+    public function getColor(): string | array | null
+    {
+        return match ($this) {
+            self::GRASS => Color::hex('#14b51e'),
+            self::FIRE => Color::hex('#fb542b'),
+            self::WATER => Color::hex('#0945e7'),
+            self::ELECTRIC => Color::hex('#e2e723'),
+            self::NORMAL => Color::hex('#bdbdbd'),
+            self::BUG => Color::hex('#8ad04c'),
+            self::FLYING => Color::hex('#23cfee'),
+            self::ROCK => Color::hex('#ad9359'),
+            self::GROUND => Color::hex('#431e07'),
+            self::STEEL => Color::hex('#628e9e'),
+            self::POISON => Color::hex('#9833d0'),
+            self::FIGHTING => Color::hex('#ed7f0a'),
+            self::PSYCHIC => Color::hex('#ed0aad'),
+            self::GHOST => Color::hex('#66135f'),
+            self::DARK => Color::hex('#3b2a20'),
+            self::ICE => Color::hex('#06c4ff'),
+            self::FAIRY => Color::hex('#e787d8'),
+            self::DRAGON => Color::hex('#010369'),
+            self::NO => Color::hex('#ffffff')
         };
     }
 }
