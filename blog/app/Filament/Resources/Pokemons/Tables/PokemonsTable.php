@@ -26,8 +26,10 @@ class PokemonsTable
                 ImageColumn::make('sprite'),
                 TextColumn::make('name')
                     ->searchable(),                                 // Macht daten suchbar in einer Navigationsleiste
-                TextColumn::make('type_1'),
-                TextColumn::make('type_2'),
+                TextColumn::make('type_1')
+                    ->badge(PokemonType::class),
+                TextColumn::make('type_2')
+                    ->badge(PokemonType::class),
                 TextColumn::make('evolution'),
                 TextColumn::make('first_appearance'),
                 TextColumn::make('created_at')
