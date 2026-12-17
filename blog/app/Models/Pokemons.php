@@ -5,10 +5,13 @@ namespace App\Models;
 use App\Http\Enums\PokemonEvolution;
 use App\Http\Enums\PokemonGenerations;
 use App\Http\Enums\PokemonType;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Pokemons extends Model
 {
+    use HasFactory;
+
     protected $fillable = ['poke_id', 'sprite', 'name', 'type_1', 'type_2', 'evolution', 'first_appearance']; //Mass-Assignable daten
     // protected $fillable = ['*'];
     //
