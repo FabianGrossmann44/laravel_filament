@@ -20,7 +20,6 @@ class Pokemons extends Model
         return [
             'type_1'           => PokemonType::class,
             'type_2'           => PokemonType::class,
-            'evolution'        => PokemonEvolution::class,
             'first_appearance' => PokemonGenerations::class,
         ];
     }

@@ -48,8 +48,6 @@ class PokemonsTable
                 SelectFilter::make('type_2')
                     ->label('Typ 2')
                     ->options(PokemonType::class),
-                SelectFilter::make('evolution')
-                    ->options(PokemonEvolution::class),
                 SelectFilter::make('first_appearance')
                     ->label('Generation')
                     ->options(PokemonGenerations::class),

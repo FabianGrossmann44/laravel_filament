@@ -36,7 +36,6 @@ class PokemonsForm
                     ->options(PokemonType::class)
                     ->required(),
                 Select::make('evolution')
-                    ->options(PokemonEvolution::class)
                     ->required(),
                 Select::make('first_appearance')
                     ->options(PokemonGenerations::class)
