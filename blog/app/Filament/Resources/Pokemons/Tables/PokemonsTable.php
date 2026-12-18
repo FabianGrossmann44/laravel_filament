@@ -52,14 +52,6 @@ class PokemonsTable
                     ->label('Generation')
                     ->options(PokemonGenerations::class),
                 //...
-            ])
-            ->recordActions([
-                EditAction::make(),
-            ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
             ]);
     }
 }
