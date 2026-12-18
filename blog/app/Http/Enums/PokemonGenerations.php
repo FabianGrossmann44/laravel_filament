@@ -6,15 +6,16 @@ use Filament\Support\Contracts\HasLabel;
 
 enum PokemonGenerations: string implements HasLabel
 {
-    case GEN_1 = 'generation_1';
-    case GEN_2 = 'generation_2';
-    case GEN_3 = 'generation_3';
-    case GEN_4 = 'generation_4';
-    case GEN_5 = 'generation_5';
-    case GEN_6 = 'generation_6';
-    case GEN_7 = 'generation_7';
-    case GEN_8 = 'generation_8';
-    case GEN_9 = 'generation_9';
+    case GEN_1 = 'red';
+    case GEN_2 = 'gold';
+    case GEN_3 = 'ruby';
+    case GEN_4 = 'diamond';
+    case GEN_5 = 'black';
+    case GEN_6 = 'x';
+    case GEN_7 = 'sun';
+    case GEN_8 = 'sword';
+    case GEN_9 = 'scarlet';
+
 
     public function getLabel(): string
     {
