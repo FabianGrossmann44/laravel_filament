@@ -18,16 +18,16 @@ class PokemonSeeder extends Seeder
     public function run(): void
     {
 
-        for ($i = 1; $i <= 10; $i++) {
+        for ($id = 1; $id <= 10; $id++) {
 
-            $pokemon = Http::get("https://pokeapi.co/api/v2/pokemon/{$i}")->throw()->json();
+            $pokemon = Http::get("https://pokeapi.co/api/v2/pokemon/{$id}")->throw()->json();
 
             Pokemons::create([
                 'poke_id' => $pokemon['id'],
                 'sprite' => $pokemon['sprites']['other']['home']['front_default'],
                 'name' => $pokemon['name'],
-                'type_1' => PokemonType::GRASS,
-                'type_2' => PokemonType::NO,
+                'type_1' => PokemonType::from($pokemon['types'][0]['type']['name']),
+                'type_2' => isset($pokemon['types'][1]) ? PokemonType::from($pokemon['types'][1]['type']['name']) : PokemonType::NO,
                 'evolution' => PokemonEvolution::BASE,
                 'first_appearance' => PokemonGenerations::GEN_1,
 
