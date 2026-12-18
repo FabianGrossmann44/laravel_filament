@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('pokemons', function (Blueprint $table) {
             $table->id();
-            $table->string('sprite');
+            $table->string('sprite')->nullable();
             $table->integer('poke_id');
-            $table->string('name', length: 40);
-            $table->string('type_1', length: 40);
-            $table->string('type_2', length: 40);
-            $table->string('evolution', length: 40);
-            $table->string('first_appearance', length: 40);
+            $table->string('name', length: 40)->nullable();
+            $table->string('type_1', length: 40)->nullable();
+            $table->string('type_2', length: 40)->nullable();
+            $table->string('evolution', length: 40)->nullable();
+            $table->string('first_appearance', length: 40)->nullable();
             $table->timestamps();
         });
     }
