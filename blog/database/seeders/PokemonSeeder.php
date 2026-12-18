@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Http\Enums\PokemonEvolution;
 use App\Http\Enums\PokemonGenerations;
 use App\Http\Enums\PokemonType;
 use App\Models\Pokemons;
@@ -18,9 +17,10 @@ class PokemonSeeder extends Seeder
     public function run(): void
     {
 
-        for ($id = 1; $id <= 300; $id++) {
+        for ($id = 1; $id <= 10; $id++) {
 
             $pokemon = Http::get("https://pokeapi.co/api/v2/pokemon/{$id}")->throw()->json();
+            $evolution = Http::get("https://pokeapi.co/api/v2/evolution-chain/{$id}")->throw()->json();
 
             Pokemons::create([
                 'poke_id' => $pokemon['id'],
@@ -28,7 +28,7 @@ class PokemonSeeder extends Seeder
                 'name' => $pokemon['name'],
                 'type_1' => PokemonType::from($pokemon['types'][0]['type']['name']),
                 'type_2' => isset($pokemon['types'][1]) ? PokemonType::from($pokemon['types'][1]['type']['name']) : PokemonType::NO,
-                'evolution' => PokemonEvolution::BASE,
+                'evolution' => $evolution['chain']['evolves_to'][0]['species']['name'],
                 'first_appearance' => PokemonGenerations::from($pokemon['game_indices'][0]['version']['name']),
 
             ]);
