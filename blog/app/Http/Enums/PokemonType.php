@@ -24,7 +24,7 @@ enum PokemonType: string implements HasLabel, HasDescription, HasColor
     case STEEL = 'steel';
     case POISON = 'poison';
     case FIGHTING = 'fighting';
-    case PSYCHIC = 'psycho';
+    case PSYCHIC = 'psychic';
     case GHOST = 'ghost';
     case DARK = 'dark';
     case ICE = 'ice';
@@ -68,25 +68,25 @@ enum PokemonType: string implements HasLabel, HasDescription, HasColor
     private function getAsset(): string
     {
         return match ($this) {
-            self::GRASS => asset('images/types/grass_type.png'),
-            self::FIRE =>   asset('images/types/fire_type.png'),
-            self::WATER =>   asset('images/types/water_type.png'),
-            self::ELECTRIC =>    asset('images/types/electric_type.png'),
-            self::NORMAL =>   asset('images/types/normal_type.png'),
-            self::BUG =>   asset('images/types/bug_type.png'),
-            self::FLYING =>   asset('images/types/flying_type.png'),
-            self::ROCK =>    asset('images/types/rock_type.png'),
-            self::GROUND =>   asset('images/types/ground_type.png'),
-            self::STEEL =>   asset('images/types/steel_type.png'),
-            self::POISON =>   asset('images/types/poison_type.png'),
-            self::FIGHTING =>   asset('images/types/fighting_type.png'),
-            self::PSYCHIC =>   asset('images/types/psychic_type.png'),
-            self::GHOST =>   asset('images/types/ghost_type.png'),
-            self::DARK =>    asset('images/types/dark_type.png'),
-            self::ICE =>   asset('images/types/ice_type.png'),
-            self::FAIRY =>   asset('images/types/fairy_type.png'),
-            self::DRAGON =>   asset('images/types/dragon_type.png'),
-            self::NO => throw new \LogicException('Der Typ NO hat kein Asset.'),
+            self::GRASS     => asset('images/types/grass_type.png'),
+            self::FIRE      =>   asset('images/types/fire_type.png'),
+            self::WATER     =>   asset('images/types/water_type.png'),
+            self::ELECTRIC  =>    asset('images/types/electric_type.png'),
+            self::NORMAL    =>   asset('images/types/normal_type.png'),
+            self::BUG       =>   asset('images/types/bug_type.png'),
+            self::FLYING    =>   asset('images/types/flying_type.png'),
+            self::ROCK      =>    asset('images/types/rock_type.png'),
+            self::GROUND    =>   asset('images/types/ground_type.png'),
+            self::STEEL     =>   asset('images/types/steel_type.png'),
+            self::POISON    =>   asset('images/types/poison_type.png'),
+            self::FIGHTING  =>   asset('images/types/fighting_type.png'),
+            self::PSYCHIC   =>   asset('images/types/psychic_type.png'),
+            self::GHOST     =>   asset('images/types/ghost_type.png'),
+            self::DARK      =>    asset('images/types/dark_type.png'),
+            self::ICE       =>   asset('images/types/ice_type.png'),
+            self::FAIRY     =>   asset('images/types/fairy_type.png'),
+            self::DRAGON    =>   asset('images/types/dragon_type.png'),
+            self::NO        => throw new \LogicException('Der Typ NO hat kein Asset.'),
         };
     }
 
