@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-use App\Http\Enums\PokemonEvolution;
 use App\Http\Enums\PokemonGenerations;
 use App\Http\Enums\PokemonType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
