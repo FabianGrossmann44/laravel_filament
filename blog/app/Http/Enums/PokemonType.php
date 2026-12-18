@@ -2,33 +2,34 @@
 
 namespace App\Http\Enums;
 
+use Illuminate\Support\HtmlString;
 use Filament\Support\Colors\Color;
+use Illuminate\Support\Facades\Http;
 use Filament\Support\Contracts\HasColor;
-use Filament\Support\Contracts\HasDescription;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
-use Illuminate\Support\HtmlString;
+use Filament\Support\Contracts\HasDescription;
 
 enum PokemonType: string implements HasLabel, HasDescription, HasColor
 {
-    case GRASS = 'pflanze';
-    case FIRE = 'feuer';
-    case WATER = 'wasser';
-    case ELECTRIC = 'elektro';
+    case GRASS = 'grass';
+    case FIRE = 'fire';
+    case WATER = 'water';
+    case ELECTRIC = 'electric';
     case NORMAL = 'normal';
-    case BUG = 'käfer';
-    case FLYING = 'flug';
-    case ROCK = 'gestein';
-    case GROUND = 'boden';
-    case STEEL = 'stahl';
-    case POISON = 'gift';
-    case FIGHTING = 'kampf';
+    case BUG = 'bug';
+    case FLYING = 'flying';
+    case ROCK = 'rock';
+    case GROUND = 'ground';
+    case STEEL = 'steel';
+    case POISON = 'poison';
+    case FIGHTING = 'fighting';
     case PSYCHIC = 'psycho';
-    case GHOST = 'geist';
-    case DARK = 'unlicht';
-    case ICE = 'eis';
-    case FAIRY = 'fee';
-    case DRAGON = 'drache';
+    case GHOST = 'ghost';
+    case DARK = 'dark';
+    case ICE = 'ice';
+    case FAIRY = 'fairy';
+    case DRAGON = 'dragon';
     case NO = '-';
 
     public function getLabel(): string
