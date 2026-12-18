@@ -25,10 +25,10 @@ class PokemonSeeder extends Seeder
             Pokemons::create([
                 'poke_id' => $pokemon['id'],
                 'sprite' => $pokemon['sprites']['other']['home']['front_default'],
-                'name' => $pokemon['name'],
+                'name' => ucfirst($pokemon['name']),
                 'type_1' => PokemonType::from($pokemon['types'][0]['type']['name']),
                 'type_2' => isset($pokemon['types'][1]) ? PokemonType::from($pokemon['types'][1]['type']['name']) : PokemonType::NO,
-                'evolution' => isset($evolution['evolves_from_species']) ? $evolution['evolves_from_species']['name'] : '-',
+                'evolution' => isset($evolution['evolves_from_species']) ? ucfirst($evolution['evolves_from_species']['name']) : '-',
                 'first_appearance' => PokemonGenerations::from($pokemon['game_indices'][0]['version']['name']),
             ]);
         };
