@@ -27,7 +27,6 @@ class PokemonSeeder extends Seeder
 
             $pokemon = Http::get("https://pokeapi.co/api/v2/pokemon/{$id}")->throw()->json();
             $species = Http::get("https://pokeapi.co/api/v2/pokemon-species/{$id}")->throw()->json();
-            $evolution = Http::get("https://pokeapi.co/api/v2/pokemon-evolution-chain/{$id}")->throw()->json();
 
             //
             // Kreiren der Pokemon, anhand der Arrays der API
