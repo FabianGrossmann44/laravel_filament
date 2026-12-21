@@ -16,15 +16,28 @@ class PokemonSeeder extends Seeder
      */
     public function run(): void
     {
+        //
+        // Schleife zum erstellen der Anzahl an Pokemon
+        //
+        for ($id = 1; $id <= 100; $id++) {
 
-        for ($id = 1; $id <= 50; $id++) {
+            //
+            //  Daten holen der Pokemon aus der API
+            //
 
             $pokemon = Http::get("https://pokeapi.co/api/v2/pokemon/{$id}")->throw()->json();
             $evolution = Http::get("https://pokeapi.co/api/v2/pokemon-species/{$id}")->throw()->json();
 
+            //
+            // Kreiren der Pokemon, anhand der Arrays der API
+            //
+
             Pokemons::create([
                 'poke_id' => $pokemon['id'],
                 'sprite' => $pokemon['sprites']['other']['home']['front_default'],
+                //
+                // ucfirst setzt den ersten Buchstaben Groß
+                //
                 'name' => ucfirst($pokemon['name']),
                 'type_1' => PokemonType::from($pokemon['types'][0]['type']['name']),
                 'type_2' => isset($pokemon['types'][1]) ? PokemonType::from($pokemon['types'][1]['type']['name']) : PokemonType::NO,
