@@ -29,14 +29,29 @@ class Pokemons extends Model
         $species = Http::get("https://pokeapi.co/api/v2/pokemon-species/{$id}")->throw()->json();
         $evolutionChain = Http::get($species['evolution_chain']['url'])->throw()->json();
 
+        //
+        //  Zuerst gucken, ob es die Erst-Entwicklung ist
+        //
+
         if ($evolutionChain['chain']['species']['name'] == $species['name']) {
             return $evolutionChain['chain']['evolves_to'][0]['species']['name'];
         }
+
+        //
+        // Abfrage ob es die Erst-Entwickling ist, wenn ja, durchsuche ob es noch eine Zweit-Entwicklung gibt,
+        // wenn ja, return die Zweit-Entwickling
+        //
+
         foreach ($evolutionChain['chain']['evolves_to'] as $next_evolution) {
             if ($next_evolution['species']['name'] == $species['name']) {
                 return isset($next_evolution['evolves_to'][0]['species']['name']) ? $next_evolution['evolves_to'][0]['species']['name'] : null;
             }
         }
+
+        //
+        //  Wenn nichts zutrifft, gebe '-' zurück als string
+        //
+
         return '-';
     }
 }
