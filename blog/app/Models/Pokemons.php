@@ -29,10 +29,14 @@ class Pokemons extends Model
         $species = Http::get("https://pokeapi.co/api/v2/pokemon-species/{$id}")->throw()->json();
         $evolutionChain = Http::get($species['evolution_chain']['url'])->throw()->json();
 
+        if (count($evolutionChain['chain']['evolves_to']) == 0) {
+            return '-';
+        }
+
         //
         //  Zuerst gucken, ob es die Erst-Entwicklung ist, in dem man guckt ob es das Basis-Pokemon ist
         //
-        if ($evolutionChain['chain']['species']['name'] == $species['name']) {
+        elseif ($evolutionChain['chain']['species']['name'] == $species['name']) {
             return $evolutionChain['chain']['evolves_to'][0]['species']['name'];
         }
 
@@ -42,7 +46,7 @@ class Pokemons extends Model
         //
         foreach ($evolutionChain['chain']['evolves_to'] as $next_evolution) {
             if ($next_evolution['species']['name'] == $species['name']) {
-                return isset($next_evolution['evolves_to'][0]['species']['name']) ? $next_evolution['evolves_to'][0]['species']['name'] : null;
+                return isset($next_evolution['evolves_to'][0]['species']['name']) ? $next_evolution['evolves_to'][0]['species']['name'] : '-';
             }
         }
 
