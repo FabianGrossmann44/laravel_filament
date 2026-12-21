@@ -26,7 +26,6 @@ class PokemonSeeder extends Seeder
             //
 
             $pokemon = Http::get("https://pokeapi.co/api/v2/pokemon/{$id}")->throw()->json();
-            $species = Http::get("https://pokeapi.co/api/v2/pokemon-species/{$id}")->throw()->json();
 
             //
             // Kreiren der Pokemon, anhand der Arrays der API
@@ -41,7 +40,7 @@ class PokemonSeeder extends Seeder
                 'name' => ucfirst($pokemon['name']),
                 'type_1' => PokemonType::from($pokemon['types'][0]['type']['name']),
                 'type_2' => isset($pokemon['types'][1]) ? PokemonType::from($pokemon['types'][1]['type']['name']) : PokemonType::NO,
-                'evolution' => isset($species['evolves_from_species']) ? ucfirst($species['evolves_from_species']['name']) : '-',
+                'evolution' => ucfirst(Pokemons::getNextEvolution($id)),
                 'first_appearance' => PokemonGenerations::from($pokemon['game_indices'][0]['version']['name']),
             ]);
         };
