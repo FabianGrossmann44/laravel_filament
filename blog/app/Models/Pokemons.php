@@ -30,9 +30,8 @@ class Pokemons extends Model
         $evolutionChain = Http::get($species['evolution_chain']['url'])->throw()->json();
 
         //
-        //  Zuerst gucken, ob es die Erst-Entwicklung ist
+        //  Zuerst gucken, ob es die Erst-Entwicklung ist, in dem man guckt ob es das Basis-Pokemon ist
         //
-
         if ($evolutionChain['chain']['species']['name'] == $species['name']) {
             return $evolutionChain['chain']['evolves_to'][0]['species']['name'];
         }
@@ -41,7 +40,6 @@ class Pokemons extends Model
         // Abfrage ob es die Erst-Entwickling ist, wenn ja, durchsuche ob es noch eine Zweit-Entwicklung gibt,
         // wenn ja, return die Zweit-Entwickling
         //
-
         foreach ($evolutionChain['chain']['evolves_to'] as $next_evolution) {
             if ($next_evolution['species']['name'] == $species['name']) {
                 return isset($next_evolution['evolves_to'][0]['species']['name']) ? $next_evolution['evolves_to'][0]['species']['name'] : null;
@@ -51,7 +49,6 @@ class Pokemons extends Model
         //
         //  Wenn nichts zutrifft, gebe '-' zurück als string
         //
-
         return '-';
     }
 }
