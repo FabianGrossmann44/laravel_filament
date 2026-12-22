@@ -41,6 +41,7 @@ class Types extends ChartWidget
                 [
                     'label' => 'Anzahl von allen Type 1',
                     'data' => Pokemons::getPokemonNumberOfTypesOne(),
+                    'hidden' => true,
                     'backgroundColor' => [
                         '#14b51e',      //  Pflanze
                         '#fb542b',      //  Feuer
@@ -65,6 +66,7 @@ class Types extends ChartWidget
                 [
                     'label' => 'Anzahl von allen Type 1',
                     'data' => Pokemons::getPokemonNumberOfTypesTwo(),
+                    'hidden' => true,
                     'backgroundColor' => [
                         '#14b51e',      //  Pflanze
                         '#fb542b',      //  Feuer
@@ -113,5 +115,16 @@ class Types extends ChartWidget
     protected function getType(): string
     {
         return 'bar';
+    }
+
+    protected function getOptions(): array
+    {
+        return [
+            'scales' => [
+                'y' => [
+                    'max' => 160,
+                ],
+            ],
+        ];
     }
 }
