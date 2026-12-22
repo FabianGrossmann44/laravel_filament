@@ -20,6 +20,8 @@ class PokemonsTable
                     ->numeric()                                     // Lässt nur Zahlen zu
                     ->sortable(),                                   // Lässt diese Daten sortierbar machen
                 ImageColumn::make('sprite'),
+                ImageColumn::make('sprite_shiny')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('name')
                     ->searchable(),                                 // Macht daten suchbar in einer Navigationsleiste
                 TextColumn::make('type_1')

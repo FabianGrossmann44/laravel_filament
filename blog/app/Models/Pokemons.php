@@ -12,7 +12,7 @@ class Pokemons extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['poke_id', 'parent_id', 'sprite', 'name', 'type_1', 'type_2', 'evolution', 'first_appearance']; //Mass-Assignable daten
+    protected $fillable = ['poke_id', 'parent_id', 'sprite', 'sprite_shiny', 'name', 'type_1', 'type_2', 'evolution', 'first_appearance']; //Mass-Assignable daten
     // protected $fillable = ['*'];
     //
     protected function casts(): array
