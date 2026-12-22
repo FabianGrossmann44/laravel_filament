@@ -64,4 +64,14 @@ class Pokemons extends Model
         }
         return $result;
     }
+
+    public static function getNumberOfPokemonInGame()
+    {
+        $result = [];
+
+        foreach (PokemonGenerations::cases() as $generation) {
+            $result[] = Pokemons::where('first_appearance', $generation)->count();
+        }
+        return $result;
+    }
 }
