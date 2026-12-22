@@ -29,8 +29,10 @@ class PokemonsTable
                 TextColumn::make('type_2')
                     ->badge(PokemonType::class),
                 TextColumn::make('evolution')
+                    ->toggleable(isToggledHiddenByDefault: true)
                     ->searchable(),
-                TextColumn::make('first_appearance'),
+                TextColumn::make('first_appearance')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('created_at')
                     ->dateTime()                                    // erstellt das Datum
                     ->sortable()
