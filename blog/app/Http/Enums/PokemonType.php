@@ -4,7 +4,6 @@ namespace App\Http\Enums;
 
 use Illuminate\Support\HtmlString;
 use Filament\Support\Colors\Color;
-use Illuminate\Support\Facades\Http;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;

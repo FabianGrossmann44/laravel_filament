@@ -22,7 +22,7 @@ class PokemonSeeder extends Seeder
         //
         try {
 
-            for ($id = 1; $id <= 150; $id++) {
+            for ($id = 1; $id <= 500; $id++) {
 
                 //
                 //  Daten holen der Pokemon aus der API

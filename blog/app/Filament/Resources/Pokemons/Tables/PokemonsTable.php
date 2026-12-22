@@ -2,12 +2,8 @@
 
 namespace App\Filament\Resources\Pokemons\Tables;
 
-use App\Http\Enums\PokemonEvolution;
 use App\Http\Enums\PokemonGenerations;
 use App\Http\Enums\PokemonType;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
-use Filament\Actions\EditAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -30,7 +26,8 @@ class PokemonsTable
                     ->badge(PokemonType::class),
                 TextColumn::make('type_2')
                     ->badge(PokemonType::class),
-                TextColumn::make('evolution'),
+                TextColumn::make('evolution')
+                    ->searchable(),
                 TextColumn::make('first_appearance'),
                 TextColumn::make('created_at')
                     ->dateTime()                                    // erstellt das Datum
