@@ -5,7 +5,7 @@ namespace App\Filament\Widgets;
 use Filament\Widgets\ChartWidget;
 use App\Models\Pokemons;
 
-class Types extends ChartWidget
+class TypesWidget extends ChartWidget
 {
     protected ?string $heading = 'Types';
 

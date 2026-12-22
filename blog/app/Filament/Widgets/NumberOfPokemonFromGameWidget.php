@@ -5,7 +5,7 @@ namespace App\Filament\Widgets;
 use App\Models\Pokemons;
 use Filament\Widgets\ChartWidget;
 
-class NumberOfPokemonFromGame extends ChartWidget
+class NumberOfPokemonFromGameWidget extends ChartWidget
 {
     protected ?string $heading = 'Number Of Pokemon From Game';
 
