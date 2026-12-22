@@ -16,11 +16,30 @@ class Types extends ChartWidget
         return [
             'datasets' => [
                 [
-
                     'label' => 'Anzahl von Types an Pokemon',
-
                     'data' => Pokemons::getPokemonNumberOfType(),
+                    'backgroundColor' => [
+                        '#14b51e',      //  Pflanze
+                        '#fb542b',      //  Feuer
+                        '#0945e7',       //  Wasser
+                        '#e2e723',      //  Elektro
+                        '#bdbdbd',       //  Normal
+                        '#8ad04c',        //  Käfer
+                        '#23cfee',         //  Flug
+                        '#ad9359',      //  Gestein
+                        '#431e07',        //  Boden
+                        '#628e9e',        //  Stahl
+                        '#9833d0',         //  Gift
+                        '#ed7f0a',        //  Kampf
+                        '#ed0aad',       //  Psycho
+                        '#66135f',        //  Geist
+                        '#3b2a20',      //  Unlicht
+                        '#06c4ff',          //  Eise
+                        '#e787d8',          //  Fee
+                        '#010369'        //  Drache
+                    ],
                 ],
+
             ],
             'labels' => [
                 'Pflanze',
