@@ -55,6 +55,12 @@ class Pokemons extends Model
         //
         return '-';
     }
+
+    //
+    // Zählt für jeden PokemonType, wie viele Pokemon ihn als type_1 oder type_2 haben.
+    // Die Anzahlen kommen in der Reihenfolge der Enum-Cases zurück (passend zu den Labels im Chart).
+    //
+
     public static function getPokemonNumberOfAllTypes()
     {
         $result = [];
@@ -65,6 +71,30 @@ class Pokemons extends Model
         return $result;
     }
 
+    public static function getPokemonNumberOfTypesOne()
+    {
+        $result = [];
+
+        foreach (PokemonType::cases() as $type) {
+            $result[] = Pokemons::where('type_1', $type)->count();
+        }
+        return $result;
+    }
+
+    public static function getPokemonNumberOfTypesTwo()
+    {
+        $result = [];
+
+        foreach (PokemonType::cases() as $type) {
+            $result[] = Pokemons::where('type_2', $type)->count();
+        }
+        return $result;
+    }
+
+    //
+    // Zählt für jeden PokemonGeneration, wie viele Pokemon in der Generation sind.
+    // Die Anzahlen kommen in der Reihenfolge der Enum-Cases zurück (passend zu den Labels im Chart).
+    //
     public static function getNumberOfPokemonInGame()
     {
         $result = [];
