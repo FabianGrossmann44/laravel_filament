@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Pokemons\Schemas;
 
-use App\Http\Enums\PokemonEvolution;
 use App\Http\Enums\PokemonGenerations;
 use App\Http\Enums\PokemonType;
 use Filament\Forms\Components\FileUpload;
@@ -10,6 +9,7 @@ use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
+use Filament\Tables\Columns\ImageColumn;
 
 class PokemonsForm
 {
@@ -17,7 +17,8 @@ class PokemonsForm
     {
         return $schema
             ->components([
-                FileUpload::make('sprite')->columnSpanFull(),
+                FileUpload::make('sprite')->columnSpanFull()
+                    ->helperText('sprite'),
                 TextInput::make('poke_id')
                     ->required()
                     ->numeric(),

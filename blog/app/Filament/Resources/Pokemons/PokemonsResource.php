@@ -43,8 +43,6 @@ class PokemonsResource extends Resource
     {
         return [
             'index' => ListPokemons::route('/'),
-            'create' => CreatePokemons::route('/create'),
-            'edit' => EditPokemons::route('/{record}/edit'),
         ];
     }
 }
