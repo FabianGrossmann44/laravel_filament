@@ -16,7 +16,7 @@ class Types extends ChartWidget
             'datasets' => [
                 [
                     'label' => 'Anzahl von Types an Pokemon',
-                    'data' => Pokemons::getPokemonNumberOfType(),
+                    'data' => Pokemons::getPokemonNumberOfAllTypesType(),
                     'backgroundColor' => [
                         '#14b51e',      //  Pflanze
                         '#fb542b',      //  Feuer

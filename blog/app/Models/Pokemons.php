@@ -55,12 +55,12 @@ class Pokemons extends Model
         //
         return '-';
     }
-    public static function getPokemonNumberOfType()
+    public static function getPokemonNumberOfAllTypes()
     {
         $result = [];
 
         foreach (PokemonType::cases() as $type) {
-            $result[] = Pokemons::where('type_1', $type)->count();
+            $result[] = Pokemons::where('type_1', $type)->count() + Pokemons::where('type_2', $type)->count();
         }
         return $result;
     }
