@@ -121,7 +121,6 @@
                     </div>
                     <div class="row">
                         <div class="col">
-
                             <div class="card">
                                 <div class="card-body">
                                     <p class="card-text d-flex justify-content-center fw-bold">
