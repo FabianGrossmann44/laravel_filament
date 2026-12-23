@@ -1,4 +1,7 @@
 <x-layout>
+    <div class="border bg-yellow">
+        test
+    </div>
     <div class="row pb-5">
         <div class="col">
             <div class="border border-dark d-flex flex-column h-100 p-3 gap-3">
@@ -15,7 +18,7 @@
                     <div class="col">
                         <div class="card">
                             <div class="card-body">
-                                <img src="{{ asset('images/types/fairy_type.png') }}" class="card-img">
+                                <img src="{{ asset('../images/types/fairy_type.png') }}" class="card-img">
                                 <div class="d-flex justify-content-center">
                                     <p class="card-text pt-3 fst-italic">Default</p>
                                 </div>
@@ -146,7 +149,6 @@
     <div class="row pb-5">
         <div class="col">
             <div class="row">
-
                 <div class="container">
                     <div class="border border-dark d-flex flex-column p-2 gap-3">
                         <div class="card">
