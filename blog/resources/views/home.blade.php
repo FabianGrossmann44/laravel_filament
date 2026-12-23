@@ -145,20 +145,23 @@
     </div>
     <div class="row pb-5">
         <div class="col">
-            <div class="container">
-                <div class="border border-dark d-flex flex-column p-2 gap-3">
-                    <div class="card">
-                        <div class="card-body">
-                            <p class="card-text d-flex justify-content-center text-decoration-underline fs-3 fw-bold">
-                                Evolution
-                            </p>
+            <div class="row">
+
+                <div class="container">
+                    <div class="border border-dark d-flex flex-column p-2 gap-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <p class="card-text d-flex justify-content-center text-decoration-underline fs-3 fw-bold">
+                                    Evolution
+                                </p>
+                            </div>
                         </div>
-                    </div>
-                    <div class="card">
-                        <div class="card-body">
-                            <p class="card-text d-flex justify-content-center fw-bold">
-                                Ivysaur
-                            </p>
+                        <div class="card">
+                            <div class="card-body">
+                                <p class="card-text d-flex justify-content-center fw-bold">
+                                    Ivysaur
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
