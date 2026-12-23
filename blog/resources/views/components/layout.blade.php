@@ -17,8 +17,7 @@
 </head>
 
 <body>
-    <div
-        class="d-flex justify-content-center align-items-center min-vh-100">
+    <div class="d-flex justify-content-center align-items-center min-vh-100">
         <div class="container">
             <div class="border border-black border-3 rounded-5 bg-danger w-75 p-5 mx-auto">
                 <div class="border border-black bg-light p-3">
