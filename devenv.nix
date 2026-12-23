@@ -70,6 +70,7 @@
   packages = [
     pkgs.dart-sass
     pkgs.lazygit
+    pkgs.nodejs
   ];
 
   processes = {
